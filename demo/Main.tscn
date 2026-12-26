@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource path="res://scripts/player.gd" type="Script" id="1"]
+[ext_resource path="res://scripts/enemy.gd" type="Script" id="2"]
+
+[sub_resource type="BoxMesh" id="ArenaMesh"]
+size = Vector3(14, 0.3, 8)
+[sub_resource type="StandardMaterial3D" id="ArenaMat"]
+albedo_color = Color(0.17, 0.32, 0.12, 1)
+roughness = 0.95
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(14, 0.3, 8)
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.55
+height = 2.5
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.08,0.16,0.09,1)
+ambient_light_source = 3
+ambient_light_color = Color(0.45,0.55,0.42,1)
+ambient_light_energy = 0.8
+
+[node name="ForestBoxingDemo" type="Node3D"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55,-25,0)
+light_color = Color(1,0.88,0.7,1)
+light_energy = 1.4
+shadow_enabled = true
+[node name="Arena" type="StaticBody3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="Arena"]
+mesh = SubResource("ArenaMesh")
+material_override = SubResource("ArenaMat")
+[node name="Collision" type="CollisionShape3D" parent="Arena"]
+shape = SubResource("FloorShape")
+position = Vector3(0,-0.15,0)
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("1")
+position = Vector3(0,1.4,2.0)
+[node name="Collision" type="CollisionShape3D" parent="Player"]
+shape = SubResource("Capsule")
+position = Vector3(0,1.1,0)
+[node name="TrainingDummy" type="CharacterBody3D" parent="."]
+script = ExtResource("2")
+position = Vector3(0,1.4,-1.2)
+[node name="Collision" type="CollisionShape3D" parent="TrainingDummy"]
+shape = SubResource("Capsule")
+position = Vector3(0,1.1,0)
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0,7.8,10.5)
+rotation_degrees = Vector3(-28,0,0)
+current = true
+[node name="UI" type="CanvasLayer" parent="."]
+[node name="Title" type="Label" parent="UI"]
+offset_left = 28.0
+offset_top = 22.0
+theme_override_font_sizes/font_size = 28
+text = "妫灄鎷崇帇 路 Sculta 鐚村瓙 Demo"
+[node name="Help" type="Label" parent="UI"]
+offset_left = 30.0
+offset_top = 62.0
+theme_override_colors/font_color = Color(0.85,0.95,0.82,1)
+theme_override_font_sizes/font_size = 17
+text = "WASD 绉诲姩   绌烘牸 璺宠穬   J/K 宸﹀彸鎷?  R 閲嶅紑"
+[node name="Status" type="Label" parent="UI"]
+offset_left = 30.0
+offset_top = 650.0
+theme_override_font_sizes/font_size = 16
+text = "MVP锛?.5D 妫灄鎿傚彴 路 瑙掕壊妯″瀷鐢?sculta 鐢熸垚"
+
