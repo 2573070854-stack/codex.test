@@ -1,0 +1,22 @@
+# Generated/editor files
+.godot_user/
+demo/.godot/
+# Local tools and installers
+godot/
+sculta/
+*.zip
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary validation exports
+monkey_test.glb
+
+tools/
+monkey_v2.glb
+monkey_v2.png
+monkey_v2.sculta
+monkey_v2_front.png
+monkey_v2_side.png
+monkey_v2_back.png
+
